@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>堪培拉按摩足浴列表 MVP</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    h1 { color: #2E8B57; }
+    .spa { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    .spa strong { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>堪培拉按摩足浴列表 MVP</h1>
+  <div id="spa-list"></div>
+
+  <script>
+    const spaList = [
+      { name: "Zen Spa", address: "Canberra City, ACT", phone: "02 1234 5678", services: "足浴, 按摩, 精油", rating: 4.5 },
+      { name: "Relax Foot Massage", address: "Woden, ACT", phone: "02 2345 6789", services: "足浴, 按摩", rating: 4.2 },
+      { name: "Golden Touch Spa", address: "Belconnen, ACT", phone: "02 3456 7890", services: "足浴, 按摩, 刮痧", rating: 4.7 }
+    ];
+
+    const container = document.getElementById('spa-list');
+    spaList.forEach(spa => {
+      const div = document.createElement('div');
+      div.className = 'spa';
+      div.innerHTML = `
+        <strong>${spa.name}</strong><br>
+        地址: ${spa.address}<br>
+        电话: ${spa.phone}<br>
+        服务: ${spa.services}<br>
+        评分: ${spa.rating} ⭐
+      `;
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
